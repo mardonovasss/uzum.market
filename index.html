@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzum Market</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">uzum market</div>
+  <button class="catalog">☰ Katalog</button>
+  <input type="text" id="search" placeholder="Mahsulotlarni qidiring...">
+  <button onclick="showCart()">🛒 Savatcha <span id="cartCount">0</span></button>
+</header>
+
+<nav>
+  <a href="#" onclick="filterCategory('all')">Barchasi</a>
+  <a href="#" onclick="filterCategory('telefon')">Telefonlar</a>
+  <a href="#" onclick="filterCategory('kiyim')">Kiyimlar</a>
+  <a href="#" onclick="filterCategory('texnika')">Texnika</a>
+  <a href="#" onclick="filterCategory('uy')">Uy uchun</a>
+</nav>
+
+<section class="banner">
+  <div>
+    <h1>Uzum Market</h1>
+    <h2>Yoqimli xaridlar boshlanadi!</h2>
+    <p>Sevimli mahsulotlaringizni qulay narxlarda xarid qiling.</p>
+  </div>
+</section>
+
+<main>
+  <h2>Ommabop mahsulotlar</h2>
+  <div class="products" id="products"></div>
+</main>
+
+<div class="cart" id="cart">
+  <button class="close" onclick="closeCart()">✕</button>
+  <h2>Savatchangiz</h2>
+  <div id="cartItems"></div>
+  <h3>Jami: <span id="total">0</span> so'm</h3>
+  <button class="buy" onclick="checkout()">Buyurtma berish</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

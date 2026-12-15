@@ -1,0 +1,288 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background: #0b1120;
+  color: #f1f5f9;
+}
+
+/* HEADER */
+header {
+  background: #111c32;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 15px #0005;
+}
+
+.logo {
+  color: #a78bfa;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: .9;
+}
+
+.catalog {
+  background: #293957;
+  color: #c4b5fd;
+}
+
+header input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #334565;
+  border-radius: 10px;
+  outline: none;
+  background: #0b1120;
+  color: white;
+  font-size: 15px;
+}
+
+header input::placeholder {
+  color: #94a3b8;
+}
+
+header button:last-child {
+  background: #8b5cf6;
+  color: white;
+}
+
+/* NAVIGATION */
+nav {
+  background: #111c32;
+  padding: 18px 5%;
+  display: flex;
+  gap: 35px;
+  border-top: 1px solid #253451;
+}
+
+nav a {
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 15px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #a78bfa;
+}
+
+/* BANNER */
+.banner {
+  margin: 25px 5%;
+  padding: 55px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #312e81, #6d28d9, #9333ea);
+  color: white;
+  box-shadow: 0 10px 35px #6d28d944;
+}
+
+.banner h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.banner h2 {
+  margin-bottom: 10px;
+}
+
+/* PRODUCTS */
+main {
+  padding: 20px 5%;
+}
+
+main h2 {
+  margin-bottom: 25px;
+  color: #e2e8f0;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.product {
+  background: #17243b;
+  border: 1px solid #293957;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 12px;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-6px);
+  border-color: #8b5cf6;
+  box-shadow: 0 8px 25px #0005;
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.discount {
+  color: #fb7185;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.product h3 {
+  font-size: 15px;
+  height: 40px;
+  margin: 8px 0;
+  color: #f1f5f9;
+}
+
+.rating {
+  color: #fbbf24;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 8px 0;
+  color: #c4b5fd;
+}
+
+.old-price {
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-size: 13px;
+}
+
+.product button {
+  width: 100%;
+  margin-top: 8px;
+  background: #7c3aed;
+  color: white;
+}
+
+.product .buy {
+  background: #fbbf24;
+  color: #172033;
+}
+
+/* CART */
+.cart {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 400px;
+  height: 100vh;
+  overflow-y: auto;
+  background: #111c32;
+  z-index: 20;
+  padding: 25px;
+  box-shadow: -5px 0 25px #0008;
+  transition: .3s;
+  border-left: 1px solid #334565;
+}
+
+.cart.active {
+  right: 0;
+}
+
+.close {
+  float: right;
+  background: #293957;
+  color: white;
+}
+
+.cart h2 {
+  margin: 35px 0 20px;
+  color: #c4b5fd;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0;
+  border-bottom: 1px solid #334565;
+}
+
+.cart-item button {
+  background: #293957;
+  color: white;
+}
+
+.cart .buy {
+  background: #8b5cf6;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.cart h3 {
+  margin-top: 20px;
+  color: #c4b5fd;
+}
+
+/* MOBILE */
+@media(max-width: 1000px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  header input {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  nav {
+    overflow-x: auto;
+    gap: 20px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .banner {
+    padding: 30px;
+  }
+
+  .banner h1 {
+    font-size: 30px;
+  }
+
+  .cart {
+    width: 90%;
+  }
+}
